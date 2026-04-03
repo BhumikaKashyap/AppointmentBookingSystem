@@ -1,0 +1,55 @@
+@AppointmentBookingSystem_HostAddress = https://localhost:7261
+@token = PUT_TOKEN_HERE
+
+### Login
+POST {{AppointmentBookingSystem_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Get doctors
+GET {{AppointmentBookingSystem_HostAddress}}/api/doctors
+Authorization: Bearer {{token}}
+
+### Create login user (Admin) - Role: User or Doctor
+POST {{AppointmentBookingSystem_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "username": "doctor2",
+  "password": "123456",
+  "role": "Doctor"
+}
+
+### Add doctor (Admin)
+POST {{AppointmentBookingSystem_HostAddress}}/api/doctors
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Dr. Khan",
+  "specialty": "Neurologist"
+}
+
+### Create slot (Admin)
+POST {{AppointmentBookingSystem_HostAddress}}/api/slots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "doctorId": "PUT_DOCTOR_ID",
+  "slotTime": "2026-04-10T10:30:00"
+}
+
+### Book appointment (User)
+POST {{AppointmentBookingSystem_HostAddress}}/api/appointments/book
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "slotId": "PUT_SLOT_ID"
+}
